@@ -46,7 +46,7 @@ internal fun TabTemplateView(t: TabTemplate) {
             Modifier.fillMaxWidth().height(d.touchTarget + 20.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            t.headerAction?.let {
+            t.headerActionOrNull?.let {
                 ActionView(it, ActionLook.Header)
                 Spacer(Modifier.width(12.dp))
             }
@@ -104,3 +104,6 @@ internal val TabTemplate.activeTabOrNull: String? get() = runCatching { activeTa
 
 /** The active tab's contents, or null while the template is loading (the getter throws then too). */
 internal val TabTemplate.tabContentsOrNull get() = runCatching { tabContents }.getOrNull()
+
+/** The button before the tabs, or null: a loading template may come without it (the getter throws then too). */
+internal val TabTemplate.headerActionOrNull get() = runCatching { headerAction }.getOrNull()
