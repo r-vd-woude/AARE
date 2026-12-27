@@ -24,6 +24,11 @@ class TabTemplateLoadingTest {
     }
 
     @Test
+    fun aLoadingTemplateCanComeWithoutItsHeaderAction() {
+        assertNull(TabTemplate.Builder(callback).setLoading(true).build().headerActionOrNull)
+    }
+
+    @Test
     fun aLoadedTemplateGivesItsActiveTab() {
         fun tab(id: String) = Tab.Builder().setTitle(id).setIcon(CarIcon.APP_ICON).setContentId(id).build()
         val list = ListTemplate.Builder().setSingleList(ItemList.Builder().build()).build()
@@ -36,5 +41,6 @@ class TabTemplateLoadingTest {
             .build()
         assertEquals("home", t.activeTabOrNull)
         assertNotNull(t.tabContentsOrNull)
+        assertEquals(Action.APP_ICON, t.headerActionOrNull)
     }
 }
